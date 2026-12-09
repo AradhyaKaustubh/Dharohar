@@ -1,0 +1,13 @@
+.DS_Store
+__pycache__/
+tools/node_modules/
+tools/package-lock.json
+tools/india.geojson
+tools/preview.svg*
+tools/sheet-*.jpg
+tools/*.log
+tools/m-*.json
+tools/dest-ids.txt
+tools/check.html
+tools/debug.html
+tools/mobile.html

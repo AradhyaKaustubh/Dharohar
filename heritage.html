@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Heritage archive · Dharohar</title>
+  <meta name="description" content="A searchable archive of India's heritage sites: history, what to look for, what threatens them, and how to visit. Anyone can add a record.">
+  <meta name="theme-color" content="#151a3a">
+  <link rel="icon" href="assets/img/favicon.svg">
+  <script>document.documentElement.classList.add("curtain-in");</script>
+  <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/icons/regular/style.css">
+  <link rel="stylesheet" href="assets/icons/fill/style.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+  <main>
+    <header class="wrap page-head">
+      <h1 class="display-l" data-split data-split-now>The heritage <em>archive.</em></h1>
+      <p class="lede" data-reveal>Every record says what a place is, how it came to be, what to look for, and what is wearing it down. Read one before you visit.</p>
+      <div class="arch-stats" data-reveal>
+        <div><strong data-stat="sites">0</strong><span>records in the archive</span></div>
+        <div><strong data-stat="unesco">0</strong><span>World Heritage Sites</span></div>
+        <div><strong data-stat="asi">0</strong><span>monuments with photos</span></div>
+        <div><strong data-stat="community">0</strong><span>community records</span></div>
+      </div>
+    </header>
+
+    <section class="wrap" style="padding-bottom: clamp(72px, 8vw, 120px)">
+      <div class="tabs" role="tablist" aria-label="Archive sections">
+        <button role="tab" data-tab="sites" aria-selected="true">Heritage sites<span class="count" data-count="sites"></span></button>
+        <button role="tab" data-tab="asi" aria-selected="false">Monuments<span class="count" data-count="asi"></span></button>
+        <button role="tab" data-tab="community" aria-selected="false">Community records<span class="count" data-count="community"></span></button>
+      </div>
+      <div class="toolbar" style="margin-top:24px">
+        <label class="search"><span class="sr-only">Search the archive</span><i class="ph ph-magnifying-glass"></i><input class="input" id="q" placeholder="Search by name, place, dynasty or era"></label>
+        <label class="sr-only" for="region">Region</label>
+        <select class="input" id="region"><option value="">Every region</option></select>
+        <div class="row" id="cats" role="group" aria-label="Category">
+          <button class="chip is-on" data-cat="">All</button>
+          <button class="chip" data-cat="cultural">Cultural</button>
+          <button class="chip" data-cat="natural">Natural</button>
+          <button class="chip" data-cat="unesco">UNESCO only</button>
+        </div>
+      </div>
+      <p class="result-line" id="count" aria-live="polite"></p>
+      <div id="list"></div>
+    </section>
+
+    <section class="section wrap" id="contribute" style="border-top:1px solid var(--line)">
+      <div class="contrib">
+        <div>
+          <h2 class="display-l" data-split>Add to <em>the archive.</em></h2>
+          <p class="lede" style="margin-top:20px" data-reveal>A stepwell behind your school, a recipe only your grandmother makes, a festival your village keeps. If it matters to the people who live there, it belongs here.</p>
+          <ol class="contrib__how" data-reveal>
+            <li><i class="ph ph-pencil-simple-line"></i><div><strong>Write it down</strong><p>Where it is, what it is, and why it matters. Two or three honest sentences beat a page of praise.</p></div></li>
+            <li><i class="ph ph-image"></i><div><strong>Add a photo if you have one</strong><p>Your own photo, or one you have permission to share.</p></div></li>
+            <li><i class="ph ph-seal-check"></i><div><strong>It goes in for review</strong><p>Records show up under Community records, marked as awaiting review until someone checks them.</p></div></li>
+          </ol>
+        </div>
+        <div id="contrib-slot">
+          <form class="form-card" id="cf" novalidate data-reveal>
+            <div class="field">
+              <span class="field-label">What are you adding</span>
+              <div class="segmented" id="ctype" style="flex-wrap:wrap">
+                <button type="button" data-value="Place" aria-pressed="true">Place</button>
+                <button type="button" data-value="Festival">Festival</button>
+                <button type="button" data-value="Craft">Craft</button>
+                <button type="button" data-value="Food">Food</button>
+                <button type="button" data-value="Story">Story</button>
+              </div>
+            </div>
+            <div class="field" data-f="title"><label for="c-title">Name</label><input class="input" id="c-title" maxlength="90" placeholder="Pushkarni stepwell, Lakkundi"><p class="error">Give it a name, at least three letters.</p></div>
+            <div class="form-2">
+              <div class="field" data-f="state"><label for="c-state">State or territory</label><select class="input" id="c-state"><option value="">Choose one</option></select><p class="error">Choose where it is.</p></div>
+              <div class="field" data-f="place"><label for="c-place">Town or village</label><input class="input" id="c-place" maxlength="60" placeholder="Lakkundi, Gadag district"><p class="error">Add the town or village.</p></div>
+            </div>
+            <div class="field" data-f="desc"><label for="c-desc">Why it matters</label><textarea class="input" id="c-desc" maxlength="900" placeholder="What it is, how old it is if you know, who looks after it, and anything that threatens it."></textarea><p class="help"><span id="c-len">0</span> of 900 characters. At least 60, please.</p><p class="error">Write at least 60 characters so a reader learns something.</p></div>
+            <div class="field">
+              <span class="field-label">Photo (optional)</span>
+              <label class="drop" id="drop"><input type="file" id="c-photo" accept="image/*"><i class="ph ph-image-square"></i><span>Drop a photo here or click to choose one</span><small>JPG or PNG. It is resized on your device before saving.</small></label>
+            </div>
+            <div class="field" data-f="name"><label for="c-name">Your name (optional)</label><input class="input" id="c-name" maxlength="60" placeholder="Shown as the contributor"><p class="help">Leave it empty to stay anonymous.</p></div>
+            <div class="field" data-f="ok"><label class="check"><input type="checkbox" id="c-ok"> This is accurate as far as I know, and I have the right to share any photo I added.</label><p class="error">Please confirm before submitting.</p></div>
+            <button class="btn btn--accent" type="submit" data-magnetic>Submit for review <i class="ph ph-arrow-right"></i></button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Heritage record">
+      <button class="drawer__close" data-close aria-label="Close record"><i class="ph ph-x"></i></button>
+      <div class="drawer__scroll" id="drawer-body" data-lenis-prevent></div>
+    </aside>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/SplitText.min.js"></script>
+  <script src="assets/js/vendor/lenis.min.js"></script>
+
+  <script src="assets/js/data/sites.js"></script>
+  <script src="assets/js/data/asi.js"></script>
+  <script src="assets/js/data/monuments.js"></script>
+  <script src="assets/js/data/states.js"></script>
+  <script src="assets/js/data/destinations.js"></script>
+  <script src="assets/js/data/cities.js"></script>
+  <script src="assets/js/core.js"></script>
+  <script src="assets/js/heritage.js"></script>
+</body>
+</html>

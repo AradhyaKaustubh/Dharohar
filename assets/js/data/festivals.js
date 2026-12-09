@@ -1,0 +1,402 @@
+window.DH = window.DH || {};
+
+// Festivals and cultural events. `month` is the month a festival most often falls in;
+// lunar festivals move a little every year, so `when` gives the plain-text rule.
+DH.festivals = [
+  {
+    id: "pongal",
+    name: "Pongal",
+    native: "பொங்கல்",
+    month: 1,
+    when: "Four days in mid-January, around 14-17 January",
+    states: ["tamil-nadu", "puducherry"],
+    kind: "harvest",
+    note: "Families boil the new season's rice with milk and jaggery in a clay pot until it froths over, and everyone shouts 'Pongalo pongal' as it spills. The four days run from Bhogi, when old things are burnt, to Mattu Pongal for the cattle and Kaanum Pongal for visiting relatives.",
+    wiki: "Kolam"
+  },
+  {
+    id: "jallikattu",
+    name: "Jallikattu",
+    native: "ஜல்லிக்கட்டு",
+    month: 1,
+    when: "Mid-January, during Pongal, with village events in the weeks after",
+    states: ["tamil-nadu"],
+    kind: "cultural",
+    note: "Young men try to cling to the hump of a bull as it charges out of a narrow gate into the arena, with no ropes or weapons. Alanganallur near Madurai hosts the best-known event, and every bull now has to pass a veterinary check before it runs.",
+    wiki: "Jallikattu"
+  },
+  {
+    id: "kumbh-mela",
+    name: "Kumbh Mela",
+    native: "कुम्भ मेला",
+    month: 1,
+    when: "Rotates between Prayagraj, Haridwar, Nashik and Ujjain; the Prayagraj Maha Kumbh of 2025 ran from 13 January to 26 February",
+    states: ["uttar-pradesh", "uttarakhand", "maharashtra", "madhya-pradesh"],
+    kind: "religious",
+    note: "Pilgrims and sadhus bathe in a sacred river on dates set by the positions of the sun, moon and Jupiter, with the Naga sadhus leading the royal baths. At Prayagraj a temporary city of tents, pontoon bridges and community kitchens goes up on the sandbanks where the Ganga meets the Yamuna.",
+    wiki: "Kumbh Mela"
+  },
+  {
+    id: "kambala",
+    name: "Kambala",
+    native: "ಕಂಬಳ",
+    month: 1,
+    when: "Weekends from November to March",
+    states: ["karnataka"],
+    kind: "cultural",
+    note: "Pairs of buffaloes race down two parallel tracks of flooded paddy field, with a man sprinting behind each pair holding on to a plank or the reins. The races are held across Dakshina Kannada and Udupi, and many run through the night under floodlights.",
+    wiki: "Kambala"
+  },
+  {
+    id: "losar",
+    name: "Losar",
+    native: "ལོ་གསར་",
+    month: 2,
+    when: "February or March, by the Tibetan lunar calendar",
+    states: ["arunachal-pradesh", "sikkim", "himachal-pradesh", "ladakh"],
+    kind: "religious",
+    note: "The Tibetan new year is marked with monastery prayers, masked dances, butter lamps and khapse, twisted fried biscuits, in homes from Tawang to Sikkim. Ladakh keeps its own Losar about two months earlier, in December or January.",
+    wiki: "Losar"
+  },
+  {
+    id: "khajuraho-dance-festival",
+    name: "Khajuraho Dance Festival",
+    native: "खजुराहो नृत्य समारोह",
+    month: 2,
+    when: "A week in late February, usually from 20 February",
+    states: ["madhya-pradesh"],
+    kind: "music",
+    note: "Leading classical dancers perform Kathak, Bharatanatyam, Odissi, Kuchipudi, Manipuri and Mohiniyattam on an open-air stage in front of the western group of temples. The festival has been held every year since 1975.",
+    wiki: "Khajuraho Dance Festival"
+  },
+  {
+    id: "holi",
+    name: "Holi",
+    native: "होली",
+    month: 3,
+    when: "February or March, on the full moon of Phalgun",
+    states: ["uttar-pradesh", "delhi", "rajasthan", "bihar", "madhya-pradesh", "haryana", "gujarat", "uttarakhand"],
+    kind: "religious",
+    note: "On the night before, bonfires are lit for Holika Dahan, and the next morning everyone throws coloured powder and water at everyone else. In Barsana and Nandgaon near Mathura, women chase the men with sticks in Lathmar Holi, a few days before the main day.",
+    wiki: "Lathmar Holi"
+  },
+  {
+    id: "hola-mohalla",
+    name: "Hola Mohalla",
+    native: "ਹੋਲਾ ਮਹੱਲਾ",
+    month: 3,
+    when: "March, starting the day after Holi, for three days",
+    states: ["punjab"],
+    kind: "religious",
+    note: "Nihang Sikhs gather at Anandpur Sahib for mock battles, gatka sword fighting and horse-riding stunts, a tradition begun by Guru Gobind Singh. Langars along the roads feed the huge crowds of visitors for free.",
+    wiki: "Hola Mohalla"
+  },
+  {
+    id: "chapchar-kut",
+    name: "Chapchar Kut",
+    native: "Chapchâr Kût",
+    month: 3,
+    when: "Early March",
+    states: ["mizoram"],
+    kind: "tribal",
+    note: "Mizoram's spring festival falls in the break after the forest has been cut for jhum farming and before it is burnt. In Aizawl, girls in puan skirts dance the Cheraw, stepping in and out of bamboo poles clapped together by the men.",
+    wiki: "Chapchar Kut"
+  },
+  {
+    id: "eid-old-delhi",
+    name: "Eid al-Fitr in Old Delhi",
+    native: "عید الفطر",
+    month: 3,
+    when: "Moves about eleven days earlier each year with the Islamic lunar calendar; falls in March in 2026 and 2027",
+    states: ["delhi", "uttar-pradesh", "jammu-kashmir", "kerala", "lakshadweep"],
+    kind: "religious",
+    note: "On Chand Raat, the night the new moon is sighted, the lanes of Chandni Chowk and Matia Mahal stay open late for bangles, attar and sevaiyan. The next morning thousands pray together in the courtyard of the Jama Masjid, then go home to feasts and visits to family.",
+    wiki: "Jama Masjid, Delhi"
+  },
+  {
+    id: "rongali-bihu",
+    name: "Rongali Bihu",
+    native: "ৰঙালী বিহু",
+    month: 4,
+    when: "From 14 April, for about a week",
+    states: ["assam"],
+    kind: "harvest",
+    note: "The Assamese new year begins with Goru Bihu, when cattle are bathed in the river and fed, followed by days of pitha, laru and visits. Young people in muga and paat silk dance Bihu to the dhol, the pepa horn and the gogona.",
+    wiki: "Bohag Bihu"
+  },
+  {
+    id: "mopin",
+    name: "Mopin",
+    native: "Mopin",
+    month: 4,
+    when: "5 April, over several days",
+    states: ["arunachal-pradesh"],
+    kind: "tribal",
+    note: "The Galo people of Arunachal pray to the goddess Mopin for good crops and prosperity, with offerings of apong, the local rice beer. Women in white dance the Popir, and people smear each other's faces with white rice paste for luck.",
+    wiki: "Mopin"
+  },
+  {
+    id: "thrissur-pooram",
+    name: "Thrissur Pooram",
+    native: "തൃശ്ശൂർ പൂരം",
+    month: 5,
+    when: "April or May, in the Malayalam month of Medam",
+    states: ["kerala"],
+    kind: "religious",
+    note: "Temples around Thrissur send caparisoned elephants to the Vadakkunnathan temple grounds, where the Paramekkavu and Thiruvambady sides face off, switching bright parasols on the elephants' backs in the Kudamattam. Hours of chenda drumming lead up to it, and fireworks light up the early morning.",
+    wiki: "Thrissur Pooram"
+  },
+  {
+    id: "buddha-purnima",
+    name: "Buddha Purnima at Bodh Gaya",
+    native: "बुद्ध पूर्णिमा",
+    month: 5,
+    when: "April or May, on the full moon of Vaishakh",
+    states: ["bihar", "uttar-pradesh", "sikkim"],
+    kind: "religious",
+    note: "Buddhists mark the Buddha's birth, enlightenment and passing on the same full moon, and Bodh Gaya fills with monks and pilgrims from across Asia. Chanting goes on under the Bodhi tree through the day, and the temple is lit with lamps at night.",
+    wiki: "Bodhi tree"
+  },
+  {
+    id: "hemis-tsechu",
+    name: "Hemis Tsechu",
+    native: "ཧེ་མིས་ཚེས་བཅུ",
+    month: 6,
+    when: "June or July, on the 10th day of the 5th Tibetan month",
+    states: ["ladakh"],
+    kind: "religious",
+    note: "Monks in brocade robes and painted masks perform the cham dances in the courtyard of Hemis monastery, marking the birth of Guru Padmasambhava. Every twelve years, in the Monkey year, a huge thangka of Padmasambhava is unrolled on the monastery wall.",
+    wiki: "Hemis Monastery"
+  },
+  {
+    id: "ambubachi-mela",
+    name: "Ambubachi Mela",
+    native: "অম্বুবাচী মেলা",
+    month: 6,
+    when: "22-26 June",
+    states: ["assam"],
+    kind: "religious",
+    note: "The Kamakhya temple in Guwahati shuts for three days while the goddess is believed to go through her yearly menstruation. Sadhus and pilgrims camp across Nilachal hill until the doors reopen on the fourth day.",
+    wiki: "Ambubachi Mela"
+  },
+  {
+    id: "rath-yatra",
+    name: "Rath Yatra",
+    native: "ରଥ ଯାତ୍ରା",
+    month: 7,
+    when: "June or July, on the second day of the bright half of Ashadha",
+    states: ["odisha"],
+    kind: "religious",
+    note: "Jagannath, Balabhadra and Subhadra are brought out of the Puri temple and pulled on three huge wooden chariots, built new every year, down the Bada Danda to the Gundicha temple. Before the pulling starts, the Gajapati king of Puri sweeps the chariots with a gold-handled broom.",
+    wiki: "Ratha Yatra (Puri)"
+  },
+  {
+    id: "bonalu",
+    name: "Bonalu",
+    native: "బోనాలు",
+    month: 7,
+    when: "Sundays in the month of Ashada, roughly July",
+    states: ["telangana"],
+    kind: "religious",
+    note: "Women carry decorated pots of rice cooked with milk and jaggery on their heads to the temples of Mahakali and other forms of the goddess across Hyderabad and Secunderabad. Pothurajus, bare-chested men painted with turmeric and kumkum, dance in front of the processions cracking whips.",
+    wiki: "Pothuraju"
+  },
+  {
+    id: "behdienkhlam",
+    name: "Behdienkhlam",
+    native: "Behdienkhlam",
+    month: 7,
+    when: "July, after the sowing season",
+    states: ["meghalaya"],
+    kind: "tribal",
+    note: "In Jowai, Pnar men beat the roofs of houses with bamboo poles to chase away plague and evil, then carry tall decorated towers called rots to the sacred pool at Aitnar. A muddy game called dad-lawakor, played with a wooden ball, is said to foretell the year's harvest.",
+    wiki: "Behdienkhlam"
+  },
+  {
+    id: "teej",
+    name: "Teej",
+    native: "तीज",
+    month: 8,
+    when: "July or August, in the monsoon month of Shravan",
+    states: ["rajasthan", "haryana", "uttar-pradesh", "bihar"],
+    kind: "religious",
+    note: "Women in green and red leheriya saris swing on swings hung from trees, sing monsoon songs and fast for their husbands' well-being. In Jaipur, a procession carries the image of the goddess Teej out of the City Palace and through the old city.",
+    wiki: "Teej"
+  },
+  {
+    id: "onam",
+    name: "Onam",
+    native: "ഓണം",
+    month: 8,
+    when: "August or September, in the Malayalam month of Chingam",
+    states: ["kerala"],
+    kind: "harvest",
+    note: "For ten days homes lay out pookalam, carpets of flower petals, to welcome back the legendary king Mahabali. On Thiruvonam, families sit down to the sadya, a meal of many dishes served on a banana leaf.",
+    wiki: "Onam"
+  },
+  {
+    id: "nehru-trophy-boat-race",
+    name: "Nehru Trophy Boat Race",
+    native: "നെഹ്‌റു ട്രോഫി വള്ളംകളി",
+    month: 8,
+    when: "Usually the second Saturday of August",
+    states: ["kerala"],
+    kind: "cultural",
+    note: "Snake boats over 30 metres long, each rowed by about a hundred men, race on Punnamada Lake near Alappuzha to the rhythm of boat songs. The race is named after Jawaharlal Nehru, who watched it in 1952 and later sent a silver trophy.",
+    wiki: "Chundan vallam"
+  },
+  {
+    id: "ganesh-chaturthi",
+    name: "Ganesh Chaturthi",
+    native: "गणेश चतुर्थी",
+    month: 9,
+    when: "August or September, for ten days from the fourth day of Bhadrapada",
+    states: ["maharashtra", "goa", "karnataka", "telangana", "andhra-pradesh"],
+    kind: "religious",
+    note: "Neighbourhood mandals in Mumbai and Pune set up giant Ganesh idols in pandals, a public form of the festival that Lokmanya Tilak promoted from 1893. On the last day, processions with dhol-tasha drums carry the idols to Girgaon Chowpatty and other beaches for visarjan in the sea.",
+    wiki: "Girgaon Chowpatty"
+  },
+  {
+    id: "ziro-festival-of-music",
+    name: "Ziro Festival of Music",
+    native: "",
+    month: 9,
+    when: "Four days in late September",
+    states: ["arunachal-pradesh"],
+    kind: "music",
+    note: "An outdoor music festival held since 2012 among the rice fields of the Ziro valley, home of the Apatani people. Independent bands from the northeast and across India play on bamboo stages, and campers are asked to keep the valley free of plastic.",
+    wiki: "Ziro"
+  },
+  {
+    id: "durga-puja",
+    name: "Durga Puja",
+    native: "দুর্গাপূজা",
+    month: 10,
+    when: "September or October, over the last days of Navaratri",
+    states: ["west-bengal", "tripura", "assam", "odisha", "bihar"],
+    kind: "religious",
+    note: "Kolkata fills with themed pandals holding clay images of Durga made in the potters' quarter of Kumartuli, and crowds go pandal-hopping all night. On Vijaya Dashami, married women smear each other with sindoor before the images are taken to the Hooghly for visarjan.",
+    wiki: "Sindur Khela"
+  },
+  {
+    id: "mysuru-dasara",
+    name: "Mysuru Dasara",
+    native: "ಮೈಸೂರು ದಸರಾ",
+    month: 10,
+    when: "The ten days of Navaratri, September or October",
+    states: ["karnataka"],
+    kind: "cultural",
+    note: "Mysore Palace is lit up every night, and the city holds concerts, wrestling bouts and a food festival through Navaratri. On Vijayadashami, the Jamboo Savari procession carries the goddess Chamundeshwari through the city in a golden howdah of about 750 kg on an elephant's back.",
+    wiki: "Mysore Dasara"
+  },
+  {
+    id: "bastar-dussehra",
+    name: "Bastar Dussehra",
+    native: "बस्तर दशहरा",
+    month: 10,
+    when: "About 75 days, from the monsoon to October",
+    states: ["chhattisgarh"],
+    kind: "tribal",
+    note: "In Jagdalpur, Dussehra is not about Ram but about the goddess Danteshwari, and Adivasi communities from across Bastar take part in rituals spread over about 75 days. A huge wooden chariot, built fresh by village carpenters, is pulled through the town by hand.",
+    wiki: "Bastar Dussehra"
+  },
+  {
+    id: "bathukamma",
+    name: "Bathukamma",
+    native: "బతుకమ్మ",
+    month: 10,
+    when: "Nine days before Dussehra, September or October",
+    states: ["telangana"],
+    kind: "cultural",
+    note: "Women stack seasonal flowers such as tangedu and gunugu into cone-shaped towers on brass plates, then gather in circles to sing and clap around them each evening. On the last day, Saddula Bathukamma, the flower stacks are floated away on a lake or tank.",
+    wiki: "Bathukamma"
+  },
+  {
+    id: "diwali",
+    name: "Diwali",
+    native: "दीपावली",
+    month: 10,
+    when: "October or November, on the new moon of Kartik",
+    states: ["uttar-pradesh", "delhi", "rajasthan", "gujarat", "maharashtra", "punjab", "madhya-pradesh", "bihar", "andaman-nicobar"],
+    kind: "religious",
+    note: "Homes are cleaned, lit with clay diyas and decorated with rangoli, and families do Lakshmi puja and share sweets with neighbours. In Varanasi, the ghats of the Ganga are lit with lamps a fortnight later for Dev Deepawali.",
+    wiki: "Diwali"
+  },
+  {
+    id: "chhath",
+    name: "Chhath",
+    native: "छठ",
+    month: 11,
+    when: "Six days after Diwali, in October or November",
+    states: ["bihar", "jharkhand", "uttar-pradesh", "delhi"],
+    kind: "religious",
+    note: "Over four days, devotees fast without water and stand waist-deep in rivers and ponds to offer arghya to the setting sun and then the rising sun. Whole neighbourhoods clean and decorate the ghats, and offerings of thekua and fruit are carried in bamboo baskets.",
+    wiki: "Chhath"
+  },
+  {
+    id: "pushkar-camel-fair",
+    name: "Pushkar Camel Fair",
+    native: "पुष्कर मेला",
+    month: 11,
+    when: "About a week ending on Kartik Purnima, October or November",
+    states: ["rajasthan"],
+    kind: "fair",
+    note: "Herders from across Rajasthan bring thousands of camels, horses and cattle to trade on the dunes outside Pushkar, alongside camel races and moustache contests. On the full moon, pilgrims bathe in the Pushkar lake near the Brahma temple.",
+    wiki: "Pushkar Fair"
+  },
+  {
+    id: "sangai-festival",
+    name: "Sangai Festival",
+    native: "",
+    month: 11,
+    when: "21-30 November",
+    states: ["manipur"],
+    kind: "cultural",
+    note: "Manipur's state festival is named after the sangai, a brow-antlered deer found in the wild only at Keibul Lamjao on Loktak lake. It brings together Manipuri classical and folk dance, polo, the martial art thang-ta, handloom stalls and food from across the state.",
+    wiki: "Sangai Festival"
+  },
+  {
+    id: "wangala",
+    name: "Wangala",
+    native: "Wangala",
+    month: 11,
+    when: "November, after the harvest",
+    states: ["meghalaya"],
+    kind: "harvest",
+    note: "The Garo people thank Saljong, the sun god, for the harvest with offerings and the beating of long drums. At the Hundred Drums Festival near Tura, rows of dancers in feathered headgear move to the drums and gongs.",
+    wiki: "Wangala"
+  },
+  {
+    id: "hornbill-festival",
+    name: "Hornbill Festival",
+    native: "",
+    month: 12,
+    when: "1-10 December",
+    states: ["nagaland"],
+    kind: "cultural",
+    note: "The Naga tribes gather at the Kisama Heritage Village near Kohima, each with its own morung, to show their dances, songs, games and food. Started by the state government in 2000, it is named after the hornbill, a bird that appears in the folklore of most Naga tribes.",
+    wiki: "Kisama Heritage Village"
+  },
+  {
+    id: "christmas-goa",
+    name: "Christmas in Goa",
+    native: "Natal",
+    month: 12,
+    when: "24-25 December",
+    states: ["goa"],
+    kind: "religious",
+    note: "Midnight Mass fills churches across Goa, from the white Immaculate Conception church in Panaji to small village chapels. Homes hang paper star lanterns and build cribs, and families prepare kuswar, a tray of sweets such as neureos and bebinca, to send round to neighbours.",
+    wiki: "Our Lady of the Immaculate Conception Church, Goa"
+  },
+  {
+    id: "rann-utsav",
+    name: "Rann Utsav",
+    native: "રણ ઉત્સવ",
+    month: 12,
+    when: "Roughly November to February",
+    states: ["gujarat"],
+    kind: "fair",
+    note: "A tent city goes up at Dhordo on the edge of the white salt desert, with folk music, craft stalls from Kutch villages and camel cart rides out onto the salt. The best time to go is around a full moon, when the salt flats glow white at night.",
+    wiki: "Dhordo"
+  }
+];
