@@ -292,5 +292,6 @@
       if (e.target.closest("[data-another]")) location.reload();
     });
     if (DH.qs("site")) setTimeout(() => openSite(DH.qs("site")), 450);
+    window.addEventListener("dh:lang", () => draw(false));
   });
 })();

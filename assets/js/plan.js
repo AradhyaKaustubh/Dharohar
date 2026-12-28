@@ -502,5 +502,10 @@
     } else if (act === "print") window.print();
   });
 
-  DH.ready(setupForm);
+  DH.ready(() => {
+    setupForm();
+    window.addEventListener("dh:lang", () => {
+      if (plan) render();
+    });
+  });
 })();

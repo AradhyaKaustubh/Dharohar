@@ -66,6 +66,7 @@
 
   DH.ready(() => {
     draw(false);
+    window.addEventListener("dh:lang", () => draw(false));
     $(".tabs").addEventListener("click", (e) => {
       const b = e.target.closest("[data-tab]");
       if (!b || b.dataset.tab === tab) return;

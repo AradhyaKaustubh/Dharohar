@@ -127,7 +127,9 @@
     const first = new Date(m.getFullYear(), m.getMonth(), 1);
     const days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
     const lead = (first.getDay() + 6) % 7;
-    let cells = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map((d) => `<span class="cal__dow">${d}</span>`).join("");
+    const dow = DH.getDow ? DH.getDow() : ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+    const months = DH.getMonths ? DH.getMonths() : DH.months;
+    let cells = dow.map((d) => `<span class="cal__dow">${d}</span>`).join("");
     cells += "<span></span>".repeat(lead);
     for (let d = 1; d <= days; d++) {
       const dt = new Date(m.getFullYear(), m.getMonth(), d);
@@ -138,7 +140,7 @@
     }
     const prevOk = m > new Date(today.getFullYear(), today.getMonth(), 1);
     const nextOk = new Date(m.getFullYear(), m.getMonth() + 1, 1) <= max;
-    $("#cal").innerHTML = `<div class="cal__head"><button data-cal="-1" aria-label="Previous month" ${prevOk ? "" : "disabled"}><i class="ph ph-caret-left"></i></button><strong>${DH.months[m.getMonth()]} ${m.getFullYear()}</strong><button data-cal="1" aria-label="Next month" ${nextOk ? "" : "disabled"}><i class="ph ph-caret-right"></i></button></div>
+    $("#cal").innerHTML = `<div class="cal__head"><button data-cal="-1" aria-label="Previous month" ${prevOk ? "" : "disabled"}><i class="ph ph-caret-left"></i></button><strong>${months[m.getMonth()]} ${m.getFullYear()}</strong><button data-cal="1" aria-label="Next month" ${nextOk ? "" : "disabled"}><i class="ph ph-caret-right"></i></button></div>
       <div class="cal__grid">${cells}</div><p class="cal-note">Tickets open 90 days ahead.${B.site.closed ? ` Struck-out days are closures.` : ""}</p>`;
   }
   function drawSlots() {
@@ -490,5 +492,10 @@
     drawSteps();
     drawStep();
     drawSummary();
+    window.addEventListener("dh:lang", () => {
+      drawSteps();
+      drawStep();
+      drawSummary();
+    });
   });
 })();

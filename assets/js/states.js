@@ -63,6 +63,7 @@
       }
     });
     draw(false);
+    window.addEventListener("dh:lang", () => draw(false));
     if (!DH.reduced) gsap.from(grid.children, { y: 60, opacity: 0, duration: 1.2, stagger: 0.05, ease: "expo.out", delay: DH.enterDelay + 0.25 });
   });
 })();

@@ -7,7 +7,7 @@
   <meta name="description" content="Book entry tickets for ASI monuments and World Heritage Sites, with a QR e-ticket.">
   <meta name="theme-color" content="#151a3a">
   <link rel="icon" href="assets/img/favicon.svg">
-  <script>document.documentElement.classList.add("curtain-in");</script>
+  <script>document.documentElement.classList.add("curtain-in");if(localStorage.getItem("dh:theme")==='"dark"')document.documentElement.dataset.theme="dark";</script>
   <link rel="preload" href="assets/fonts/zodiak-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/satoshi-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/fonts.css">
@@ -41,6 +41,7 @@
   <script src="assets/js/data/sites.js"></script>
   <script src="assets/js/data/asi.js"></script>
   <script src="assets/js/data/states.js"></script>
+  <script src="assets/js/data/i18n.js"></script>
   <script src="assets/js/core.js"></script>
   <script src="assets/js/ticket.js"></script>
   <script src="assets/js/book.js"></script>

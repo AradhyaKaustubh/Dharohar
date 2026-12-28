@@ -543,17 +543,21 @@
     const months = $(".months");
     const label = $("[data-fest-month]");
     const list = DH.festivals || [];
-    const short = DH.months.map((m) => m.slice(0, 3));
     let cur = new Date().getMonth() + 1;
-    months.innerHTML = short
-      .map((m, i) => `<button class="chip" role="tab" data-m="${i + 1}" aria-selected="${i + 1 === cur}">${m}</button>`)
-      .join("");
+    const drawMonths = () => {
+      const mList = DH.getMonths ? DH.getMonths() : DH.months;
+      months.innerHTML = mList
+        .map((m, i) => `<button class="chip" role="tab" data-m="${i + 1}" aria-selected="${i + 1 === cur}">${DH.lang === "en" ? m.slice(0, 3) : m}</button>`)
+        .join("");
+    };
+    drawMonths();
     const render = (m, animate) => {
       cur = m;
       $$("button", months).forEach((b) => b.setAttribute("aria-selected", String(+b.dataset.m === m)));
       const items = list.filter((f) => f.month === m);
       const swap = () => {
-        label.textContent = DH.months[m - 1];
+        const mList = DH.getMonths ? DH.getMonths() : DH.months;
+        label.textContent = mList[m - 1];
         row.innerHTML = items.length
           ? items
               .map(
@@ -580,6 +584,11 @@
       if (b && +b.dataset.m !== cur) render(+b.dataset.m, true);
     });
     render(cur, false);
+    window.addEventListener("dh:lang", () => {
+      drawMonths();
+      const mList = DH.getMonths ? DH.getMonths() : DH.months;
+      label.textContent = mList[cur - 1];
+    });
     if (!DH.reduced) gsap.from(".fest-row", { opacity: 0, y: 40, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".fest-row", start: "top 88%", once: true } });
 
     // drag to scroll with a mouse
